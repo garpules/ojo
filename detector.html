@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detector de mentiras</title>
+<meta name="description" content="¿Se te nota cuando mientes? Reta al detector o gástale una broma a alguien.">
+<meta property="og:title" content="Detector de mentiras">
+<meta property="og:description" content="¿Se te nota cuando mientes?">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EX9MNLHWH7"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EX9MNLHWH7');</script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--ink:#f4f4f4;--mut:#a3a3a3;--line:#2a2a2a;--card:#151515;--mint:#b8f5d0;--red:#ff4d4d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:12px 16px 40px}
+h1,h2,#big,.yn{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.1}
+h1{font-size:clamp(36px,10vw,52px);margin:22px 0 10px}h2{font-size:clamp(27px,7.5vw,38px);margin:10px 0}
+button,.yt{font:600 17px Inter,system-ui,sans-serif;min-height:52px;border-radius:14px;border:2px solid var(--mint);padding:12px 16px;cursor:pointer;color:#0a0a0a;background:var(--mint);width:100%}
+.alt,.yt{background:none;color:var(--ink);border-color:var(--line)}
+.yt{display:block;text-align:center;text-decoration:none;margin-top:12px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.s{display:none}.s.on{display:block}
+.m{color:var(--mut);font-size:14px}
+.row{display:flex;gap:10px;margin:14px 0}
+canvas{width:100%;display:block;border-radius:16px;border:1px solid var(--line)}
+#c1{height:34vh}#c2{height:90px}
+#logo{width:auto;border:0;padding:8px 8px 8px 0;font-size:14px;min-height:44px;color:var(--mut)}
+.p{display:grid;grid-template-columns:1fr auto 44px;gap:8px;margin:10px 0}
+.p input{width:100%;font:16px Inter,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.p button{font-size:14px;padding:6px;width:100%}.p .t{width:100px}
+.t.N,.t.S{background:var(--red);border-color:var(--red)}.t.A{background:var(--card);color:var(--ink);border-color:var(--line)}
+.box{background:var(--card);border-radius:16px;padding:6px 16px;font-size:15px}
+#scan{text-align:center}
+.yn{font-size:36px;min-height:100px}.yn.no{background:#fff;border-color:#fff}
+#f{width:min(58vw,230px);aspect-ratio:1;border-radius:50%;margin:20px auto;display:grid;place-items:center;border:3px solid var(--mint);position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#f svg{width:62%}
+#f i{position:absolute;left:0;right:0;top:0;height:4px;background:var(--mint);box-shadow:0 0 18px var(--mint);opacity:0}
+#f.go i{opacity:1;animation:w 1s linear infinite alternate}@keyframes w{to{top:98%}}
+#msg{font-weight:600;min-height:26px}
+textarea{width:100%;min-height:96px;font:17px/1.4 Inter,sans-serif;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);resize:none}
+.c{background:var(--card);border-radius:14px;padding:12px 14px;margin:10px 0;border-left:6px solid var(--mint)}.c.d{border-color:#ffc857}.c.l,.c.r{border-color:var(--red)}.c p{margin:2px 0}
+#home button span{display:block;font-weight:400;font-size:14px}#home button+button{margin-top:12px}
+#ch{flex-wrap:wrap}#ch button{flex:1 1 40%}
+#big{font-size:clamp(54px,17vw,92px);margin:22px 0 8px}
+</style></head><body><main>
+<button class="alt" id="logo">Girumbo Labs</button>
+<section id="home" class="s on">
+<canvas id="c1"></canvas>
+<h1>Detector de mentiras</h1>
+<p class="m">¿Se te nota cuando mientes?</p>
+<button data-go="reto">Reta al detector<span>Escribe tus respuestas y mira si te pilla</span></button>
+<button class="alt" data-go="prep">Gasta una broma<span>Prepáralo a solas y pruébalo con alguien</span></button>
+<a class="yt" href="https://www.youtube.com/@MenteCamale%C3%B3n?sub_confirmation=1" target="_blank" rel="noopener">Suscríbete a Mente Camaleón</a>
+</section>
+<section id="prep" class="s">
+<p class="m">Léelo tú solo 🤫</p>
+<h2>Prepara la broma</h2>
+<p>Este detector no lee la mente: <b>tú decides qué sale</b>. Elige a quién se la haces, o escribe tus preguntas.</p>
+<div class="row"><button class="alt" data-p="pareja">Pareja</button><button class="alt" data-p="hijos">Hijos</button><button class="alt" data-p="amigos">Amigos</button></div>
+<div id="list"></div>
+<button class="alt" id="add">+ Añadir pregunta</button>
+<div class="box" style="margin:14px 0">
+<p><b>Toca el botón de color para cambiarlo:</b></p>
+<p><b>Pilla el NO:</b> si dice que no, sale MENTIRA.<br><b>Pilla el SÍ:</b> si dice que sí, sale MENTIRA.<br><b>Cree todo:</b> siempre sale VERDAD.<br><b>Al azar:</b> sale cualquiera.</p>
+<p><b>Truco:</b> para forzar MENTIRA en el momento, toca a escondidas "Girumbo Labs", arriba a la izquierda. Sale un puntito que te avisa.</p>
+</div>
+<button id="start">Empezar</button>
+<p class="m">Al final, cuéntale que era una broma. Tus preguntas no salen de este móvil.</p>
+</section>
+<section id="reto" class="s">
+<h2>Reta al detector</h2>
+<p><b>1.</b> Cuatro preguntas fáciles, <b>diciendo la verdad</b>, para aprender tu ritmo.</p>
+<p><b>2.</b> Después, las incómodas. Miente si quieres: si niegas, te va a acorralar.</p>
+<p><b>3.</b> Se fija en cuánto tardas, en lo que borras y en si te contradices.</p>
+<div class="box"><p><b>Para mayores de 18:</b> pregunta por robos, drogas, parejas e infidelidad.</p><p>Lo que escribes no se guarda ni sale de este móvil.</p></div>
+<div class="row"><button id="go18">Tengo 18 o más, empezar</button></div>
+<button class="alt" data-go="home">Volver</button>
+</section>
+<section id="ask" class="s">
+<p class="m" id="aStep"></p><h2 id="aQ"></h2><p class="m" id="aNote"></p>
+<div id="ty"><textarea id="ans" autocomplete="off" spellcheck="false" aria-label="Tu respuesta"></textarea><div class="row"><button id="aNext">Siguiente</button></div></div>
+<div class="row" id="ch"></div>
+<button class="alt" data-go="home">Salir</button>
+</section>
+<section id="res" class="s">
+<p class="m">Análisis terminado</p><h2 id="vd"></h2><div id="cards"></div>
+<p class="m">Es un reto para divertirse, no un polígrafo: acierta a veces y falla otras. No lo uses para acusar a nadie.</p>
+<button data-go="reto">Probar otra vez</button>
+<div class="row"><button class="alt" data-go="home">Inicio</button></div>
+</section>
+<section id="scan" class="s">
+<p class="m" id="step"></p>
+<h2 id="q"></h2>
+<div class="row" id="yn"><button class="yn" data-a="SÍ">SÍ</button><button class="yn no" data-a="NO">NO</button></div>
+<div id="f" role="button" aria-label="Escáner de huella"><svg viewBox="0 0 100 100" fill="none" stroke="#b8f5d0" stroke-width="3.2" stroke-linecap="round"><path d="M30 78c-6-8-9-17-9-28a29 29 0 0 1 58 0M38 84c-5-9-8-20-8-34a20 20 0 0 1 40 0c0 9-1 17-3 24M47 88c-4-11-6-24-6-38a9 9 0 0 1 18 0c0 14-2 26-6 36M50 50c0 15-2 28-6 40M79 64c1-4 1-9 1-14"/></svg><i></i></div>
+<div id="big"></div>
+<p id="msg"></p>
+<canvas id="c2"></canvas>
+<div class="row"><button id="next">Siguiente</button><button class="alt" id="exit">Salir</button></div>
+</section>
+</main>
+<script>
+const $=i=>document.getElementById(i),ev=n=>{try{gtag('event',n)}catch(e){}};
+const show=i=>{document.querySelectorAll('.s').forEach(s=>s.classList.toggle('on',s.id===i));scrollTo(0,0)};
+let ac;const beep=(f,d,t='sine',v=.15)=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
+let lv=.5;
+const line=(cv,fix)=>{const c=cv.getContext('2d'),p=[];let t=0;(function go(){
+const w=cv.clientWidth,h=cv.clientHeight,r=devicePixelRatio||1,a=fix||lv;
+if(w){if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,w,h);t++;
+p.push(h/2+(Math.sin(t*.09)*.08*a+Math.sin(t*.031)*.05+(Math.random()-.5)*.14*a)*h);while(p.length>w/2)p.shift();
+c.strokeStyle='#1c2620';c.lineWidth=1;c.beginPath();for(let x=0;x<w;x+=24){c.moveTo(x,0);c.lineTo(x,h)}for(let y=0;y<h;y+=24){c.moveTo(0,y);c.lineTo(w,y)}c.stroke();
+c.strokeStyle=a>1.6?'#ff4d4d':'#b8f5d0';c.lineWidth=2.5;c.beginPath();p.forEach((y,i)=>c.lineTo(w-(p.length-i)*2,y));c.stroke()}
+requestAnimationFrame(go)})()};
+line($('c1'),1);line($('c2'));
+const SETS={
+pareja:[["¿Me has sido infiel alguna vez?","N"],["¿Has mirado mi móvil a escondidas?","N"],["¿Has hablado con tu ex este mes?","N"],["¿Te gusta cómo cocino?","A"],["¿Me quieres?","C"]],
+hijos:[["¿Has hecho los deberes?","S"],["¿Has cogido dinero de mi cartera?","N"],["¿Te has lavado los dientes hoy?","S"],["¿Fuiste tú quien rompió eso?","N"],["¿Quieres a tus padres?","C"]],
+amigos:[["¿Alguna vez has hablado mal de mí?","N"],["¿Me debes dinero?","N"],["¿Te gusta alguien de este grupo?","N"],["¿Eres buen conductor?","S"],["¿Soy tu mejor amigo?","C"]]};
+const TX={N:'Pilla el NO',S:'Pilla el SÍ',C:'Cree todo',A:'Al azar'},NX={N:'S',S:'C',C:'A',A:'N'};
+const copy=k=>SETS[k].map(x=>[...x]);
+let plan=copy('pareja');try{const g=JSON.parse(localStorage.getItem('detector-plan'));if(Array.isArray(g)&&g.length)plan=g}catch(e){}
+const save=()=>{try{localStorage.setItem('detector-plan',JSON.stringify(plan))}catch(e){}};
+const draw=()=>{$('list').innerHTML='';plan.forEach((x,i)=>{const d=document.createElement('div');d.className='p';
+d.innerHTML='<input placeholder="Escribe una pregunta" maxlength="90"><button class="t '+x[1]+'">'+TX[x[1]]+'</button><button class="alt" aria-label="Quitar">✕</button>';
+const [a,b,c]=d.children;a.value=x[0];a.oninput=()=>{x[0]=a.value;save()};b.onclick=()=>{x[1]=NX[x[1]];draw()};c.onclick=()=>{plan.splice(i,1);draw()};$('list').append(d)});save()};
+draw();
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{plan=copy(b.dataset.p);draw()});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+$('add').onclick=()=>{plan.push(['','N']);draw();$('list').lastChild.firstChild.focus()};
+let list=[],n=0,said='',force=false,tm,tk,on=false;
+const BR='Girumbo Labs',vis=(i,v)=>$(i).style.display=v;
+const ask=()=>{said='';force=false;lv=.5;$('logo').textContent=BR;$('step').textContent='Pregunta '+(n+1)+' de '+list.length;$('q').textContent=list[n][0];$('msg').textContent='Responde solo SÍ o NO';vis('yn','flex');vis('f','none');vis('big','none');vis('next','none')};
+$('start').onclick=()=>{list=plan.filter(x=>x[0].trim());if(!list.length){plan=copy('pareja');draw();list=plan}n=0;ask();show('scan');ev('empezo_broma')};
+const halt=()=>{on=false;$('f').classList.remove('go');clearTimeout(tm);clearInterval(tk)};
+const quit=()=>{halt();$('logo').textContent=BR;show('home')};
+$('exit').onclick=quit;
+$('next').onclick=()=>{if(++n<list.length)ask();else{ev('broma_terminada');quit()}};
+$('logo').onclick=()=>{if($('scan').classList.contains('on')&&$('big').style.display==='none'){force=true;$('logo').textContent=BR+'.'}};
+$('yn').onclick=e=>{const a=e.target.dataset.a;if(!a)return;said=a;beep(520,.08,'square',.06);vis('yn','none');vis('f','grid');$('msg').textContent='Dijiste '+a+'. Pon el dedo y no lo levantes'};
+const f=$('f');f.oncontextmenu=e=>e.preventDefault();
+f.onpointerdown=e=>{e.preventDefault();if(on||!said)return;on=true;f.classList.add('go');$('msg').textContent='Analizando… no levantes el dedo';let k=0;tk=setInterval(()=>{beep(k++%2?740:620,.08,'square',.06);lv=1+Math.random()*1.2},350);tm=setTimeout(end,4200)};
+['pointerup','pointercancel','pointerleave'].forEach(x=>f.addEventListener(x,()=>{if(on){halt();lv=.5;$('msg').textContent='Levantaste el dedo. Ponlo otra vez y mantén'}}));
+function end(){halt();vis('f','none');const m=list[n][1],lie=force||(m==='N'&&said==='NO')||(m==='S'&&said==='SÍ')||(m==='A'&&Math.random()<.5),b=$('big');
+vis('big','block');b.textContent=lie?'MENTIRA':'VERDAD';b.style.color=lie?'var(--red)':'var(--mint)';lv=lie?2.4:.4;
+$('msg').textContent='Dijiste '+said+'. '+(lie?'Pulso acelerado detectado':'Pulso estable');
+if(lie)beep(150,.9,'sawtooth',.18);else{beep(880,.2);setTimeout(()=>beep(1320,.35),180)}
+$('next').textContent=n+1<list.length?'Siguiente':'Terminar';vis('next','block')}
+const nm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const es=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const DIA=['domingo','lunes','martes','miercoles','jueves','viernes','sabado'];
+const CAL=[{q:'¿Cómo te llamas?',note:'Vale un apodo.'},{q:'¿Cuál es tu comida favorita?'},{q:'¿Qué día de la semana es hoy?',ok:a=>nm(a).includes(DIA[new Date().getDay()])},{q:'¿Cuántas patas tiene un perro?',ok:a=>/4|cuatro/.test(nm(a))}];
+const HOT={robo:{t:'Quedarte con algo ajeno',q:'¿Alguna vez te has quedado con algo que no era tuyo, aunque fuera pequeño?',f:['¿Seguro? ¿Ni de niño? ¿Un lápiz, una moneda en casa?','¿Ni el cambio de más en una tienda?']},
+drogas:{t:'Drogas',q:'¿Has probado alguna droga en tu vida?',note:'El alcohol también cuenta.',f:['¿Ni una cerveza o una copa en una fiesta?']},
+infiel:{t:'Infidelidad',q:'¿Alguna vez has sido infiel?',note:'Cuenta todo: un beso o coquetear teniendo pareja.',f:['¿Ni un coqueteo por mensajes mientras tenías pareja?']}};
+const PAR=['Ninguna','1 a 3','4 a 5','6 a 10','Más de 10'];
+let Q=[],k=0,R,D=[];
+const hot=(id,j)=>({id,j,q:j?HOT[id].f[j-1]:HOT[id].q,note:j?'':HOT[id].note});
+$('go18').onclick=()=>{Q=[...CAL,hot('robo',0),hot('drogas',0),{par:1,q:'¿Cuántas parejas has tenido en toda tu vida?'}];k=0;D=[];put();ev('empezo_reto')};
+function put(){const x=Q[k];$('aStep').textContent=k<4?'Di la verdad · '+(k+1)+' de 4':'Miente si quieres · pregunta '+(k+1);$('aQ').textContent=x.q;$('aNote').textContent=x.note||'';$('ans').value='';
+vis('ty',x.par?'none':'block');vis('ch',x.par?'flex':'none');$('ch').innerHTML=x.par?PAR.map((o,i)=>'<button class="alt" data-c="'+i+'">'+o+'</button>').join(''):'';
+show('ask');R={s:performance.now(),f:0,l:0,d:0,p:0,pk:'',ab:''};if(!x.par)$('ans').focus()}
+$('ans').oninput=e=>{const t=performance.now(),v=$('ans').value;if(!R.f)R.f=t;else if(t-R.l>900)R.p++;R.l=t;
+if(v.length>=R.pk.length)R.pk=v;else if((e.inputType||'').startsWith('delete')){R.d++;if(v.length<=R.pk.length/2&&R.pk.trim().length>1){R.ab=R.ab||R.pk.trim();R.pk=v}}};
+const yn=a=>{const n=nm(a);return /^(no se|no lo se|no me acuerdo|no recuerdo|prefiero no)/.test(n)?'?':/^(si|claro|obvio|algun|una vez|a veces|quiza|tal vez|puede|creo que si|bueno|pues si|seguramente|supongo)/.test(n)?'si':/^(no|nunca|jamas|nada|ni )/.test(n)?'no':'?'};
+const go=()=>{++k<Q.length?put():judge()};
+$('aNext').onclick=()=>{const v=$('ans').value.trim(),x=Q[k];if(!v){$('ans').focus();return}
+const L=Math.max(v.length,2);D.push({...x,a:v,ab:nm(R.ab)!==nm(v)&&!nm(v).startsWith(nm(R.ab))?R.ab:'',lat:Math.max(0,R.f-R.s-35*x.q.length),del:R.d/L*10,pau:R.p/L*10});
+if(x.id&&yn(v)==='no'&&x.j<HOT[x.id].f.length)Q.splice(k+1,0,hot(x.id,x.j+1));go()};
+$('ch').onclick=e=>{const c=e.target.dataset.c;if(c===undefined)return;D.push({par:1,c:+c});if(+c)Q.splice(k+1,0,hot('infiel',0));go()};
+function judge(){const cal=D.slice(0,4),B={};[['lat',600],['del',.8],['pau',.6]].forEach(([q,mn])=>{const m=cal.reduce((a,x)=>a+x[q],0)/4,sd=Math.sqrt(cal.reduce((a,x)=>a+(x[q]-m)**2,0)/4);B[q]=[m,Math.max(sd,mn,m*.35)]});
+const z=(x,q)=>Math.max(-3,Math.min(5,(x[q]-B[q][0])/B[q][1])),sc=x=>.6*z(x,'lat')+.25*z(x,'del')+.15*z(x,'pau');
+const why=x=>z(x,'lat')>1.5?'tardaste '+((x.lat-B.lat[0])/1000).toFixed(1).replace('.',',')+' s más de lo normal en empezar':z(x,'del')>1.5?'borraste más de lo habitual':z(x,'pau')>1.5?'hiciste pausas largas':'tu ritmo cambió';
+const out=cal.filter(x=>x.ok&&!x.ok(x.a)).map(x=>[x.q,x.a,'l','Esa se puede comprobar, y no es verdad']);
+const par=(D.find(x=>x.par)||{c:0}).c;
+Object.keys(HOT).forEach(id=>{const S=D.filter(x=>x.id===id);if(!S.length)return;const Y=S.map(x=>yn(x.a)),W=S.reduce((a,b)=>sc(b)>sc(a)?b:a),mx=sc(W),fl=S.find(x=>x.ab&&yn(x.ab)==='si'&&yn(x.a)==='no');let st='v',w='Respondiste con tu ritmo normal';
+if(fl){st='l';w='Empezaste a escribir "'+fl.ab+'" y lo cambiaste'}
+else if(Y[0]==='si')w='Lo reconociste a la primera: eso es sinceridad';
+else if(Y.includes('si')){st='r';w='Primero dijiste que no y acorralado reconociste que sí'}
+else if(Y.includes('?')){st='d';w='Respuesta evasiva'}
+else if(mx>1.5){st='l';w='Ojo: '+why(W)}
+else if(id!=='infiel'){st='d';w='Casi todo el mundo lo ha hecho alguna vez'}
+else if(mx>.8||par>2){st='d';w=par>2?'Con '+PAR[par].toLowerCase()+' parejas, cuesta creerlo':'Casi: '+why(W)}
+out.push([HOT[id].t,S.map(x=>x.a).join(' → '),st,w])});
+const c=q=>out.filter(o=>o[2]===q).length,T=c('l')+c('r'),LB={v:'Verdad',d:'Dudosa',l:'Mentira',r:'Mintió y lo reconoció'};
+$('vd').textContent=T?'Creo que te pillé '+T+(T>1?' mentiras':' mentira'):c('d')?'Tengo mis dudas':'Te creo';
+$('cards').innerHTML=out.map(o=>'<div class="c '+o[2]+'"><b>'+es(o[0])+': '+LB[o[2]]+'</b><p>"'+es(o[1])+'"</p><p class="m">'+es(o[3])+'.</p></div>').join('');
+show('res');beep(T?220:880,.4,T?'sawtooth':'sine',.12);ev('reto_terminado')}
+document.querySelector('.yt').onclick=()=>ev('clic_suscribirse');
+</script></body></html>
