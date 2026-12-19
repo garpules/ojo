@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Hasta qué nivel llega tu mente?</title>
+<meta property="og:title" content="¿Hasta qué nivel llega tu mente?">
+<meta property="og:description" content="10 preguntas contra el reloj. Gratis y sin registro.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EX9MNLHWH7"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EX9MNLHWH7');</script>
+<meta name="description" content="10 preguntas, unos 5 minutos. Gratis y sin registro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#b8f5d0,#0c0f0d);--ink:light-dark(#0a0a0a,#eafff2);--mut:light-dark(#2f4a3a,#9fb8a9);--card:light-dark(#fff,#1a201c);--line:light-dark(#8fd9ae,#33403a);--vio:light-dark(#6a35ff,#a98bff);--btn:light-dark(#0a0a0a,#b8f5d0);--btnt:light-dark(#fff,#0a0a0a);--ok:light-dark(#0b7a45,#6fe3a1);--bad:light-dark(#c62222,#ff8a8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;margin:0}
+main{max-width:560px;margin:0 auto;padding:12px 16px 40px}
+button,.btn{font:600 17px/1.2 Inter,system-ui,sans-serif;min-height:54px;border-radius:14px;border:0;padding:14px 18px;cursor:pointer;background:var(--btn);color:var(--btnt);width:100%;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.alt{background:none;color:var(--ink);border:2px solid var(--ink)}
+:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
+section{display:none}section.on{display:block}
+svg{display:block;width:100%;height:100%}
+.m{color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+
+<style>
+.brand{font-weight:600;font-size:14px;min-height:32px;display:flex;align-items:center;justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cell{aspect-ratio:1;background:var(--card);border-radius:14px;padding:6%}
+.cell.q{background:var(--vio);color:var(--card);display:grid;place-items:center;font:700 clamp(34px,11vw,60px)/1 "Space Grotesk",sans-serif}
+#home .grid{max-width:min(100%,44vh);min-width:260px;margin:10px auto 22px}
+#home h1{font-size:clamp(34px,9.6vw,50px)}
+#home p{margin:12px 0 18px}
+#rival{background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 16px;margin:0 0 14px;font-weight:600}
+</style>
+<section id="home" class="on">
+  <div class="brand"><span>Girumbo Labs</span><span id="best"></span></div>
+  <div class="grid" id="poster" aria-hidden="true"></div>
+  <h1>¿Hasta qué nivel llega tu mente?</h1>
+  <p>10 preguntas contra el reloj, unos 5 minutos. Al final, tu puntuación en escala estilo IQ.</p>
+  <div id="rival" hidden></div>
+  <button id="go">Empezar el reto</button>
+  <p class="m">Gratis y sin registro. Usa ejercicios como los de los test de inteligencia. La puntuación es orientativa, no un IQ oficial.</p>
+</section>
+
+<style>
+.lad{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;align-items:end;height:44px}
+.lad i{background:var(--line);border-radius:4px}.lad i.on{background:var(--ink)}.lad i.me{background:var(--vio)}
+.hud{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin:8px 0 6px}
+.time{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.time b{display:block;height:100%;background:var(--ink);transform-origin:left}.time.low b{background:var(--bad)}
+.ask{font:700 clamp(21px,5.6vw,26px)/1.15 "Space Grotesk",sans-serif;margin:16px 0 12px}
+.fig.mx{max-width:min(78vw,300px,38vh);min-width:210px;margin:0 auto}.fig.mx .cell{border-radius:10px}.fig.mx .grid{gap:6px}
+.fig.ro{background:var(--card);border-radius:16px;height:min(25vh,190px);min-height:140px;padding:10px}
+.fig.nu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.fig.nu.x3{grid-template-columns:repeat(3,minmax(0,1fr))}.fig.nu:not(.x3) span:last-child{grid-column:span 2}.fig.nu span{background:var(--card);border-radius:12px;padding:12px 4px;text-align:center;font:700 25px/1.2 "Space Grotesk",sans-serif}.fig.nu span:last-child{background:var(--vio);color:var(--card)}
+.fig.tx{background:var(--card);border-radius:16px;padding:14px 16px;font-size:17px}.fig.tx p{margin:0 0 7px}.fig.tx p:last-child{margin:0}
+.ops{display:grid;gap:10px;margin-top:14px}
+.ops.c4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.ops.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.op{background:var(--card);color:var(--ink);border:3px solid var(--card);padding:8px;font-size:18px;position:relative}
+.ops.c4 .op{aspect-ratio:1;padding:4px}.op.ro{height:min(17vh,130px);min-height:100px}
+.op:disabled{cursor:default;opacity:1}.op.good{border-color:var(--ok)}.op.bad{border-color:var(--bad)}
+.op em{position:absolute;right:6px;top:-11px;z-index:1;font:700 13px/1 Inter,sans-serif;background:var(--card);padding:3px 5px;border-radius:6px}.good em{color:var(--ok)}.bad em{color:var(--bad)}
+#msg{min-height:30px;margin-top:10px;font-weight:600;text-align:center}
+</style>
+<section id="play">
+  <div class="lad" id="lad" aria-hidden="true"></div>
+  <div class="hud"><span id="lv"></span><span id="n"></span></div>
+  <div class="time" id="time"><b></b></div>
+  <div id="qbox"></div>
+  <div id="msg" role="status"></div>
+</section>
+
+<style>
+#end .big{font:700 clamp(110px,36vw,190px)/.85 "Space Grotesk",sans-serif;margin:14px 0 0;letter-spacing:-.04em}
+#end .big small{font-size:.22em;letter-spacing:0;margin-left:.3em}
+#end h1{font-size:clamp(30px,8.6vw,42px);margin:14px 0 20px}
+#end h2{font-size:26px;margin:34px 0 12px}
+#end .lad{height:60px}
+.cap{font-weight:600;font-size:18px;margin:10px 0 0}
+.sc{position:relative;margin:26px 0 6px;height:18px;border-radius:9px;background:var(--line)}
+.sc u{position:absolute;top:0;height:100%;border-radius:9px;background:var(--vio);opacity:.45}
+.sc b{position:absolute;top:-7px;width:8px;height:32px;margin-left:-4px;border-radius:4px;background:var(--vio)}
+.tk{position:relative;height:24px;font-size:14px;font-weight:600}.tk span{position:absolute;transform:translateX(-50%)}
+#vs{font-weight:600;font-size:18px;margin:0 0 14px}
+.bars div{display:grid;grid-template-columns:78px minmax(0,1fr) 62px;gap:10px;align-items:center;padding:6px 0}
+.bars u{height:16px;border-radius:8px;background:var(--line);overflow:hidden;text-decoration:none}.bars u b{display:block;height:100%;background:var(--vio)}
+.act{display:grid;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.seg button{border-radius:0;min-height:48px;padding:8px;font-size:16px;background:none;color:var(--ink)}.seg button[aria-pressed=true]{background:var(--vio);color:var(--card)}
+.pv{margin:10px 0 12px;font-size:17px}
+details{background:var(--card);border-radius:16px;margin-top:10px;padding:0 14px}
+summary{min-height:52px;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}
+summary span{margin-left:auto}.sg{color:var(--ok)}.sb{color:var(--bad)}
+details .in{--card:var(--bg);padding-bottom:16px}
+details .ask{font-size:19px;margin-top:0}details .why{margin:14px 0 0}
+</style>
+<section id="end">
+  <div class="brand"><span>Girumbo Labs</span></div>
+  <h1 id="rt"></h1>
+  <div class="big"><span id="rl"></span></div>
+  <p class="cap">Tu puntuación, en escala estilo IQ</p>
+  <div class="sc" aria-hidden="true"><u id="mg"></u><b id="pt"></b></div>
+  <div class="tk" id="tk" aria-hidden="true"></div>
+  <p id="mt" style="margin:6px 0 10px"></p>
+  <p style="margin:0 0 18px"><b>Es normal fallar:</b> el reto sube hasta encontrar tu límite.</p>
+  <p id="vs" hidden></p>
+  <div class="seg" role="group" aria-label="Qué quieres compartir"><button id="m1">Mi punto fuerte</button><button id="m2">Mi puntuación</button></div>
+  <p class="pv" id="pv"></p>
+  <div class="act">
+    <a class="btn" id="wa" target="_blank" rel="noopener">Retar a un amigo por WhatsApp</a>
+    <button class="alt" id="cp">Copiar el enlace del reto</button>
+  </div>
+  <h2>Tu nivel</h2>
+  <div class="lad" id="lad2" aria-hidden="true"></div>
+  <p id="lt" style="margin:10px 0 0"></p>
+  <h2>Lo tuyo y lo que te cuesta</h2>
+  <div class="bars" id="bars"></div>
+  <p id="sw"></p>
+  <h2>Las respuestas, explicadas</h2>
+  <div id="rev"></div>
+  <p class="m" style="margin:20px 0">Cómo se calcula: cuenta la dificultad en la que te quedaste en las últimas preguntas y, un poco, lo rápido que acertaste. El 100 es el centro de este reto, no el promedio de la población. Un IQ oficial lo mide un psicólogo con un test comparado con miles de personas.</p>
+  <button id="again">Otro reto, con preguntas nuevas</button>
+</section>
+</main>
+
+<script>
+/* ---------- Generador de preguntas (sin pantalla) ---------- */
+const SEEDS=2000;
+function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const mk=r=>({r,i:(a,b)=>a+Math.floor(r()*(b-a+1)),p(a){return a[this.i(0,a.length-1)]},s(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=this.i(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}});
+const key=x=>JSON.stringify(x);
+function withOps(R,q,good,bad){const o=R.s([good,...bad]);q.ops=o;q.ok=o.findIndex(x=>key(x)===key(good));return q}
+
+/* Figuras: s forma, f relleno, n cantidad, g trazos */
+function qMatrix(R,L){
+  const sh=R.s([0,1,2,3,4]).slice(0,3),fl=R.s([0,1,2]),A=(r,c)=>(r+c)%3,B=(r,c)=>(r+2*c)%3;
+  let cell,act,why;
+  const f0=R.p([0,1,2]);
+  if(L>=8){
+    for(;;){
+      const bits=()=>{let m=0;while(pc(m)<(L==8?2:3))m|=1<<R.i(0,7);return m};
+      const op=L==8?(a,b)=>a|b:(a,b)=>a^b,g=[[bits(),bits()],[bits(),bits()]];
+      g.push([op(g[0][0],g[1][0]),op(g[0][1],g[1][1])]);g.forEach(r=>r.push(op(r[0],r[1])));
+      const all=g.flat();
+      if(all.some(m=>pc(m)<1||pc(m)>7)||new Set(all).size<8)continue;
+      if(g.some(r=>!(r[0]&r[1])))continue;
+      if([0,1,2].some(c=>!(g[0][c]&g[1][c])))continue;
+      cell=(r,c)=>({g:g[r][c],f:L==10?fl[B(r,c)]:-1});break}
+    act=L==10?['g','f']:['g'];
+    why=L==8?'En cada fila, la tercera figura es la suma de las dos primeras: se juntan todos los trazos.':'En cada fila, los trazos que se repiten en las dos primeras figuras se borran y quedan solo los que no coinciden.'+(L==10?' Además, el círculo del centro cambia: en cada fila salen los tres tonos, sin repetir.':'');
+  }else if(L==1){cell=r=>({s:sh[r],f:f0,n:1});act=['s'];why='Cada fila repite la misma figura.'}
+  else if(L==2){cell=(r,c)=>({s:sh[r],f:f0,n:c+1});act=['s','n'];why='Cada fila tiene una figura, y hacia la derecha se suma una más.'}
+  else if(L==3){cell=(r,c)=>({s:sh[A(r,c)],f:f0,n:1});act=['s'];why='En cada fila y en cada columna salen las tres figuras, sin repetir.'}
+  else if(L==4){cell=(r,c)=>({s:sh[A(r,c)],f:fl[r],n:1});act=['s','f'];why='En cada fila salen las tres figuras sin repetir, y toda la fila tiene el mismo tono.'}
+  else if(L==5){cell=(r,c)=>({s:sh[A(r,c)],f:fl[B(r,c)],n:1});act=['s','f'];why='En cada fila salen las tres figuras y los tres tonos, sin repetir ninguno.'}
+  else if(L==6){cell=(r,c)=>({s:sh[A(r,c)],f:fl[r],n:r+c+1});act=['s','f','n'];why='En cada fila salen las tres figuras, el tono no cambia y la cantidad sube de uno en uno.'}
+  else{const n=R.s([1,2,3]);cell=(r,c)=>({s:sh[A(r,c)],f:fl[B(r,c)],n:n[A(r+1,c)]});act=['s','f','n'];why='En cada fila salen las tres figuras, los tres tonos y las tres cantidades, sin repetir nada.'}
+  const m=[0,1,2].map(r=>[0,1,2].map(c=>cell(r,c))),good=m[2][2],bad=[],seen=new Set([key(good)]);
+  const alt=(o,a)=>{const v={...o};
+    if(a=='g')v.g=o.g^(1<<R.i(0,7))^(R.i(0,2)?0:1<<R.i(0,7));
+    else if(a=='n')v.n=R.p(L==6?[3,4]:[1,2,3]);else v[a]=R.p(a=='s'?sh:fl);return v};
+  for(let t=0;bad.length<3&&t<900;t++){let v=alt(good,act[t%act.length]);if(t>2&&act.length>1&&R.i(0,1))v=alt(v,R.p(act));
+    if(v.g===0||seen.has(key(v)))continue;seen.add(key(v));bad.push(v)}
+  for(const n of [2,4])if(bad.length<3)bad.push({...good,n});
+  if(bad.length<3)bad.push({...good,s:[0,1,2,3,4].find(x=>!sh.includes(x))});
+  return withOps(R,{t:0,ask:'¿Qué figura falta?',m,why},good,bad.slice(0,3))}
+function pc(m){let n=0;while(m){n+=m&1;m>>=1}return n}
+
+/* Números */
+const FAM={ /* reglas que una persona podría ver: todas las que encajen deben dar lo mismo */
+  poly:d=>{for(let k=1;k<=3;k++){let a=d,l=[];for(let i=0;i<k;i++){l.push(a.at(-1));a=a.slice(1).map((x,i)=>x-a[i])}if(a.length>1&&a.every(x=>x==a[0]))return l.reduce((s,x)=>s+x,a[0])}},
+  aff:d=>{const q=(d[2]-d[1])/(d[1]-d[0]),b=d[1]-q*d[0];if(d.slice(1).every((x,i)=>Math.abs(x-q*d[i]-b)<1e-9))return q*d.at(-1)+b},
+  fib:d=>{const c=d[2]-d[1]-d[0];if(d.slice(2).every((x,i)=>x==d[i]+d[i+1]+c))return d.at(-1)+d.at(-2)+c},
+  two:d=>{const k=d[2]-d[0],j=d[3]-d[1];if(d.slice(2).every((x,i)=>x-d[i]==(i%2?j:k)))return d.at(-2)+(d.length%2?j:k)},
+  tog:d=>{for(const q of[2,3])for(const w of[0,1]){const e=i=>i%2==w,ad=d.slice(1).map((x,i)=>e(i)?null:x-d[i]).filter(x=>x!==null);if(d.slice(1).every((x,i)=>!e(i)||x==q*d[i])&&ad.every(x=>x==ad[0]))return e(d.length-1)?q*d.at(-1):d.at(-1)+ad[0]}},
+  dge:d=>{const e=d.slice(1).map((x,i)=>x-d[i]),q=e[1]/e[0];if(e.slice(1).every((x,i)=>x==q*e[i]))return d.at(-1)+q*e.at(-1)},
+  fac:d=>{const b=d[1]-d[0];if(d.slice(1).every((x,i)=>x==(i+1)*d[i]+b))return d.length*d.at(-1)+b}};
+function qSerie(R,L){
+  for(;;){
+    let a=[R.i(2,9)],why,k=R.i(2,5),j=R.i(1,4),n=6;const run=f=>{while(a.length<=n)a.push(f(a.at(-1),a.length-1))};
+    if(L==1){run(x=>x+k);why=`Se suma ${k} cada vez.`}
+    else if(L==2){k=R.i(6,12);if(R.i(0,1)){a=[R.i(80,120)];run(x=>x-k);why=`Se resta ${k} cada vez.`}else{run(x=>x+k);why=`Se suma ${k} cada vez.`}}
+    else if(L==3){n=5;a=[R.i(2,7)];run(x=>x*2);why='Cada número es el doble del anterior.'}
+    else if(L==4){run((x,i)=>x+k+i);why=`Se suma ${k}, luego ${k+1}, luego ${k+2}… cada vez uno más.`}
+    else if(L==5){k=R.i(5,9);run((x,i)=>i%2?x-j:x+k);why=`Se turnan dos pasos: sumar ${k} y restar ${j}.`}
+    else if(L==6){a=[R.i(1,5),R.i(3,8)];run((x,i)=>x+a[i-1]);why='Cada número es la suma de los dos anteriores.'}
+    else if(L==7){j=R.p([-1,1,3]);run(x=>2*x+j);why=`Se multiplica por 2 y se ${j<0?'resta 1':'suma '+j}.`}
+    else if(L==8){const p=R.i(2,9),q=R.i(20,40),u=R.i(3,7),v=R.i(2,6);a=[...Array(7)].map((_,i)=>i%2?q-v*(i-1)/2:p+u*i/2);why=`Son dos series mezcladas: una suma ${u} y la otra resta ${v}.`}
+    else if(L==9){a=[R.i(1,5)];run((x,i)=>i%2?x+k:x*2);why=`Se turnan dos pasos: multiplicar por 2 y sumar ${k}.`}
+    else{const w=R.i(0,2);if(w==0){run((x,i)=>x+(i+1)**2);why='Se suman los cuadrados: 1, 4, 9, 16, 25… Después toca 36.'}
+      else if(w==1){a=[R.i(1,4),R.i(2,6)];run((x,i)=>x+a[i-1]+j);why=`Se suman los dos números anteriores y además ${j}.`}
+      else{n=5;a=[R.i(1,3)];run((x,i)=>x*(i+1)+j);why=`Se multiplica por 1, luego por 2, por 3… y cada vez se suma ${j}.`}}
+    const good=a[n],d=a.slice(0,n),pred=Object.values(FAM).map(f=>f(d)).filter(x=>x!==undefined&&isFinite(x));
+    if(!pred.length||pred.some(x=>Math.abs(x-good)>1e-6)||new Set(d).size<n-1)continue;
+    const df=Math.abs(good-d.at(-1))||3,c=R.s([...new Set([good+1,good-1,good+2,good-2,good+k,good-k,good+10,good-10,2*d.at(-1)-d.at(-2),d.at(-1)+Math.round(df/2)])]).filter(x=>x!=good&&x>0&&x!=d.at(-1));
+    if(c.length<3)continue;
+    return withOps(R,{t:1,ask:'¿Qué número sigue?',d,why},good,c.slice(0,3))}}
+
+/* Giros */
+const rot2=(c,k)=>{for(;k--;)c=c.map(([x,y])=>[-y,x]);return norm(c)};
+const norm=c=>{const m=c[0].map((_,i)=>Math.min(...c.map(p=>p[i])));return c.map(p=>p.map((v,i)=>v-m[i])).sort((a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!=b[i])return a[i]-b[i];return 0})};
+const mir=c=>norm(c.map(p=>[-p[0],...p.slice(1)]));
+const ROT=(()=>{const o=[],P=[[0,1,2],[1,2,0],[2,0,1],[0,2,1],[2,1,0],[1,0,2]];P.forEach((p,n)=>{for(let s=0;s<8;s++){const g=[s&1?-1:1,s&2?-1:1,s&4?-1:1];if(g[0]*g[1]*g[2]*(n<3?1:-1)==1)o.push(c=>norm(c.map(v=>p.map((a,i)=>v[a]*g[i]))))}});return o})();
+const can=c=>(c[0].length==2?[0,1,2,3].map(k=>rot2(c,k)):ROT.map(f=>f(c))).map(key).sort()[0];
+const YA=.56,PI=.5,V=[-Math.sin(YA)*Math.cos(PI),-Math.cos(YA)*Math.cos(PI),Math.sin(PI)];
+function seen3(c){ /* cada cubo debe verse bien desde este ángulo */
+  return c.every(b=>{let n=0;for(const u of[.25,.75])for(const w of[.25,.75])for(const p of[[0,u,w],[u,0,w],[u,w,1]]){
+    const q=p.map((x,i)=>x+b[i]);if(!c.some(o=>{if(o===b)return 0;let t0=1e-4,t1=99;for(let i=0;i<3;i++){const a=(o[i]-q[i])/V[i],z=(o[i]+1-q[i])/V[i];t0=Math.max(t0,Math.min(a,z));t1=Math.min(t1,Math.max(a,z))}return t0<t1-1e-6}))n++}return n>=5})}
+function grow2(R,n,any){for(;;){const c=[[0,0]];while(c.length<n){const b=c.length<4?c.at(-1):R.p(c),[dx,dy]=R.p([[1,0],[-1,0],[0,1],[0,-1]]),p=[b[0]+dx,b[1]+dy];if(!c.some(q=>q[0]==p[0]&&q[1]==p[1]))c.push(p)}
+  const m=norm(c);if((any||can(m)!=can(mir(m)))&&Math.max(...m.flat())<4)return m}}
+function grow3(R,arms,any){for(;;){const c=[[0,0,0]];let ax=-1,good=1;for(const n of arms){const nx=R.p([0,1,2].filter(a=>a!=ax)),s=R.p([1,-1]);ax=nx;for(let i=0;i<n;i++){const p=[...c.at(-1)];p[ax]+=s;if(c.slice(0,-1).some(q=>Math.abs(q[0]-p[0])+Math.abs(q[1]-p[1])+Math.abs(q[2]-p[2])<2))good=0;c.push(p)}}
+  const m=norm(c);if(good&&(any||can(m)!=can(mir(m))))return m}}
+function qGiro(R,L){
+  const D3=L>=6,arms={6:[2,1,1],7:[2,1,2],8:[2,2,2],9:[2,1,2,1],10:[2,2,2,1]}[L],nm={1:0,2:1,3:2,4:3,5:3,6:1,7:2,8:3,9:3,10:3}[L];
+  for(;;){
+    const make=any=>D3?grow3(R,any?R.s(arms):arms,any):grow2(R,{1:4,2:5,3:5,4:6,5:6}[L],any),c=make();
+    const vs=x=>{const u=new Set();return R.s(D3?ROT.map(f=>f(x)).filter(seen3):[1,2,3].map(k=>rot2(x,k))).filter(v=>!u.has(key(v))&&u.add(key(v))&&(D3||key(v)!=key(c)))};
+    const av=vs(c),mv=vs(mir(c));if(av.length<(D3?2:1)||mv.length<nm)continue;
+    const bad=mv.slice(0,nm),cs=new Set([can(c),can(mir(c))]);
+    for(let t=0;bad.length<3&&t<200;t++){const o=make(1),k=can(o),k2=can(mir(o));if(cs.has(k))continue;const v=vs(o)[0];if(!v)continue;cs.add(k);cs.add(k2);bad.push(v)}
+    if(bad.length<3)continue;
+    const ref=D3?av[1]:c;
+    return withOps(R,{t:2,ask:'¿Cuál es esta misma pieza, solo girada?',ref,tilt:L==5?45:0,why:nm==3?'Las otras tres son la pieza vista en un espejo: por más que las gires, no encajan.':nm?`${nm==1?'Una de las otras es':'Dos de las otras son'} la pieza vista en un espejo, y ${nm==1?'las otras dos tienen':'la otra tiene'} una forma distinta.`:'Las otras tres tienen una forma distinta.'},av[0],bad)}}
+
+/* Lógica */
+const NAM=['Ana','Luis','Marta','Hugo','Sara','Iván','Lucía','Pablo','Elena','Diego'],LET=['blipo','tarpo','nubo','zorlo','fimo','galpo','driso','melco'];
+function qLogic(R,L){
+  if(L<=5){
+    const n={1:3,2:3,3:4,4:4,5:5}[L],o=R.s(NAM).slice(0,n);
+    let st=o.slice(1).map((b,i)=>L>1&&R.i(0,1)?`${b} llegó después que ${o[i]}.`:`${o[i]} llegó antes que ${b}.`);if(L>1)st=R.s(st);
+    const pos=L<=3?R.p([0,n-1]):L==4?R.p([1,2]):2,good=o[pos],rest=R.s(o.filter(x=>x!=good)),bad=n==3?[...rest,'No se puede saber']:rest.slice(0,3);
+    const w=pos==n-1?'en último lugar':['en primer lugar','en segundo lugar','en tercer lugar'][pos];
+    return withOps(R,{t:3,ask:`¿Quién llegó ${w}?`,st,why:`El orden de llegada es: ${o.join(', ')}.`,chk:{o,pos}},good,bad)}
+  if(L==6){
+    const[a,b,c]=R.s(LET),T=(x,y)=>`Todos los ${x}s son ${y}s`,N=(x,y)=>`Ningún ${x} es ${y}`,S=(x,y)=>`Algunos ${x}s son ${y}s`;
+    const f=R.p([[[T(a,b),T(b,c)],T(a,c),[T(c,a),N(a,c),T(b,a)],`Los ${a}s están dentro de los ${b}s, y los ${b}s dentro de los ${c}s.`],
+      [[T(a,b),N(b,c)],N(a,c),[S(a,c),T(c,a),T(b,a)],`Todo ${a} es ${b}, y como ningún ${b} es ${c}, ningún ${a} puede serlo.`],
+      [[S(a,b),T(b,c)],S(a,c),[T(a,c),N(a,c),T(c,a)],`Los ${a}s que son ${b}s también son ${c}s. De los demás ${a}s no sabemos nada.`],
+      [[N(a,b),T(c,b)],N(c,a),[S(c,a),T(a,c),T(b,c)],`Todo ${c} es ${b}, y ningún ${a} es ${b}: no pueden coincidir.`]]);
+    return withOps(R,{t:3,ask:'Si esto es verdad, ¿qué es seguro?',st:f[0].map(x=>x+'.'),why:f[3]},f[1],f[2])}
+  const k={7:3,8:1,9:2,10:2}[L],TX={3:'Solo uno miente.',1:'Solo uno dice la verdad.',2:'Dos dicen la verdad y dos mienten.'}[k];
+  for(;;){
+    const P=R.s(NAM).slice(0,4),says=P.map((p,i)=>{const o=R.s([0,1,2,3].filter(x=>x!=i)),y=R.i(0,L==10?3:2);
+      return y==0?[`No fui yo`,c=>c!=i]:y==1?[`Fue ${P[o[0]]}`,c=>c==o[0]]:y==2?[`No fue ${P[o[0]]}`,c=>c!=o[0]]:[`Fue ${P[o[0]]} o ${P[o[1]]}`,c=>c==o[0]||c==o[1]]});
+    if(new Set(says.map(s=>s[0])).size<(L>8?4:3))continue;
+    const cnt=[0,1,2,3].map(c=>says.filter(s=>s[1](c)).length),h=cnt.filter(x=>x==k).length;if(h!=1)continue;
+    if(L==10&&!says.some(s=>s[0].includes(' o ')))continue;
+    const g=cnt.indexOf(k),tr=P.filter((_,i)=>says[i][1](g)),fa=P.filter((_,i)=>!says[i][1](g)),J=a=>a.length>1?a.slice(0,-1).join(', ')+' y '+a.at(-1):a[0];
+    return withOps(R,{t:3,ask:'¿Quién se comió la última galleta?',st:[TX,...P.map((p,i)=>`${p}: «${says[i][0]}».`)],
+      why:`Si fue ${P[g]}, ${J(tr)} ${tr.length>1?'dicen':'dice'} la verdad y ${J(fa)} ${fa.length>1?'mienten':'miente'}. Con cualquier otra persona, las cuentas no salen.`,chk:{cnt,k,P}},P[g],P.filter((_,i)=>i!=g))}}
+
+const GEN=[qMatrix,qSerie,qGiro,qLogic],TYPES=['Figuras','Números','Giros','Lógica'];
+function order(seed){const R=mk(rng(seed*7919));for(;;){const a=[0,...R.s([0,0,1,1,1,2,2,3,3])];if(a.every((x,i)=>!i||x!=a[i-1]))return a}}
+function question(seed,step,L){const t=order(seed)[step],q=GEN[t](mk(rng(seed*1009+step*101+L*13)),L);q.L=L;return q}
+/* 100 = centro de la dificultad del reto (nivel 5,5); cada nivel vale 10; la rapidez suma hasta 5 */
+function score(path,fast){const e=path.slice(-4);return Math.round(100+(e.reduce((a,b)=>a+b)/e.length-5.5)*10+5*fast)}
+function finalLevel(path){const e=path.slice(-4);return Math.round(e.reduce((a,b)=>a+b)/e.length)}
+</script>
+
+<script>
+/* ---------- Pantalla ---------- */
+{
+const HOME='https://garpules.github.io/ojo/nivel.html';
+const $=i=>document.getElementById(i),ink='var(--ink)',vio='var(--vio)';
+const svg=(b,v='0 0 100 100')=>`<svg viewBox="${v}" aria-hidden="true">${b}</svg>`;
+const SH=[(x,y,r,a)=>`<circle cx="${x}" cy="${y}" r="${r}" ${a}/>`,(x,y,r,a)=>`<rect x="${x-r*.9}" y="${y-r*.9}" width="${r*1.8}" height="${r*1.8}" rx="${r*.08}" ${a}/>`,
+ (x,y,r,a)=>`<path d="M${x} ${y-r}L${x+r*1.05} ${y+r*.82}H${x-r*1.05}Z" ${a}/>`,
+ (x,y,r,a)=>{const k=r*.36;return`<path d="M${x-k} ${y-r}h${2*k}v${r-k}h${r-k}v${2*k}h${k-r}v${r-k}h${-2*k}v${k-r}h${k-r}v${-2*k}h${r-k}Z" ${a}/>`},
+ (x,y,r,a)=>{let d='';for(let i=0;i<10;i++){const q=i%2?r*.46:r*1.08,t=-Math.PI/2+i*Math.PI/5;d+=(i?'L':'M')+(x+q*Math.cos(t)).toFixed(1)+' '+(y+q*Math.sin(t)).toFixed(1)}return`<path d="${d}Z" ${a}/>`}];
+const POS={1:[[50,50,32]],2:[[28,50,18],[72,50,18]],3:[[50,27,18],[27,71,18],[73,71,18]],4:[[28,28,18],[72,28,18],[28,72,18],[72,72,18]],5:[[23,23,15],[77,23,15],[50,50,15],[23,77,15],[77,77,15]]};
+const paint=(f,w)=>`stroke="${ink}" stroke-width="${w}" stroke-linejoin="round" fill="${['var(--card)',vio,ink][f]}"`;
+const SEG=['M16 16H84','M84 16V84','M84 84H16','M16 84V16','M50 50L16 16','M50 50L84 16','M50 50L84 84','M50 50L16 84'];
+function fig(c){
+  if(c.g!==undefined)return svg(SEG.map((d,i)=>c.g>>i&1?`<path d="${d}" stroke="${ink}" stroke-width="9" stroke-linecap="round"/>`:'').join('')+(c.f>=0?`<circle cx="50" cy="50" r="15" ${paint(c.f,5)}/>`:''));
+  return svg(POS[c.n].map(p=>SH[c.s](...p,paint(c.f,p[2]>25?5:4))).join(''))}
+function poly2(c,tilt){const w=Math.max(...c.map(p=>p[0]))+1,h=Math.max(...c.map(p=>p[1]))+1,s=(tilt?1.45:1)*Math.max(w,h,3)+.3;
+  return svg(`<g transform="rotate(${tilt})">`+c.map(([x,y])=>`<rect x="${x-w/2}" y="${y-h/2}" width="1" height="1" fill="${vio}" stroke="var(--card)" stroke-width=".07"/>`).join('')+'</g>',`${-s/2} ${-s/2} ${s} ${s}`)}
+function poly3(c){const P=([x,y,z])=>{const X=x*Math.cos(YA)-y*Math.sin(YA),D=x*Math.sin(YA)+y*Math.cos(YA);return[X,-(z*Math.cos(PI)+D*Math.sin(PI))]},dot=p=>p[0]*V[0]+p[1]*V[1]+p[2]*V[2];
+  const F=[[[0,0,0],[0,1,0],[0,1,1],[0,0,1]],[[0,0,0],[1,0,0],[1,0,1],[0,0,1]],[[0,0,1],[1,0,1],[1,1,1],[0,1,1]]],K=['#4a1fc4','#7a4bff','#c3b0ff'];let b='',xs=[],ys=[];
+  [...c].sort((p,q)=>dot(p)-dot(q)).forEach(o=>F.forEach((f,i)=>{const q=f.map(p=>P(p.map((v,j)=>v+o[j])));q.forEach(p=>{xs.push(p[0]);ys.push(p[1])});b+=`<path d="M${q.map(p=>p.map(v=>v.toFixed(3)).join(' ')).join('L')}Z" fill="${K[i]}" stroke="#1d0a5c" stroke-width=".05" stroke-linejoin="round"/>`}));
+  const x=Math.min(...xs)-.1,y=Math.min(...ys)-.1,w=Math.max(...xs)+.1-x,h=Math.max(...ys)+.1-y,s=Math.max(w,h,3.6);return svg(b,`${x-(s-w)/2} ${y-(s-h)/2} ${s} ${s}`)}
+const piece=(c,t)=>c[0].length==3?poly3(c):poly2(c,t);
+const grid=m=>m.flat().map((c,i)=>i==8?'<div class="cell q">?</div>':`<div class="cell">${fig(c)}</div>`).join('');
+
+function view(q,pick){ /* pick: undefined mientras se juega; número o -1 al repasar */
+  const f=q.t==0?`<div class="fig mx"><div class="grid">${grid(q.m)}</div></div>`:q.t==1?`<div class="fig nu${q.d.length==5?' x3':''}">${q.d.map(x=>`<span>${x}</span>`).join('')}<span>?</span></div>`:q.t==2?`<div class="fig ro">${piece(q.ref,0)}</div>`:`<div class="fig tx">${q.st.map(x=>`<p>${x}</p>`).join('')}</div>`;
+  const w=q.t==0?'c4':q.t==3&&q.L==6?'':'c2',done=pick!==undefined;
+  return`<h3 class="ask">${q.ask}</h3>${f}<div class="ops ${w}">${q.ops.map((o,i)=>{const g=done&&i==q.ok,b=done&&i==pick&&!g;
+    return`<button class="op ${q.t==2?'ro':''} ${g?'good':''} ${b?'bad':''}" ${done?'disabled':''} data-i="${i}" ${q.t%2?'':`aria-label="Opción ${'ABCD'[i]}"`}>${q.t==0?fig(o):q.t==2?piece(o,q.tilt):o}${g?'<em>Correcta</em>':b?'<em>Tú</em>':''}</button>`}).join('')}</div>`}
+const ladder=(el,l)=>el.innerHTML=[...Array(10)].map((_,i)=>`<i class="${i+1==l?'me':i+1<l?'on':''}" style="height:${28+i*8}%"></i>`).join('');
+const show=id=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));scrollTo(0,0)};
+const limit=q=>q.t==3?(q.L<6?60:90):q.L<5?20:q.L<8?25:30; /* la lógica lleva texto: tiempo para leer y pensar */
+const best=v=>{try{if(v)localStorage.setItem('iq-best',v);return+localStorage.getItem('iq-best')||0}catch(e){return 0}};
+
+let G,raf,rival=null;
+const readHash=()=>{const h=/^#r-(\d{1,4})(?:-(\d{2,3}))?$/.exec(location.hash);rival=h&&+h[1]<SEEDS&&(!h[2]||+h[2]>=55&&+h[2]<=150)?{seed:+h[1],sc:+h[2]||0}:null;$('rival').hidden=!rival;if(rival)$('rival').textContent=rival.sc?`Te han retado: sacó ${rival.sc} puntos. ¿Le ganas?`:'Te han retado con estas mismas preguntas. ¿Te atreves?'};
+function start(seed){G={seed,step:0,lv:3,path:[3],log:[]};show('play');next()}
+function next(){
+  const q=G.q=question(G.seed,G.step,G.lv);G.lock=0;ladder($('lad'),G.lv);$('lv').textContent=`Nivel ${G.lv}`;$('n').textContent=`Pregunta ${G.step+1} de 10`;$('msg').textContent='';
+  $('qbox').innerHTML=view(q);scrollTo(0,0);
+  const T=limit(q)*1000,t0=performance.now(),b=$('time').firstElementChild;$('time').classList.remove('low');
+  cancelAnimationFrame(raf);(function tick(){const l=G.left=1-(performance.now()-t0)/T;b.style.transform=`scaleX(${Math.max(l,0)})`;if(l<.25)$('time').classList.add('low');if(l<=0)return answer(-1);raf=requestAnimationFrame(tick)})()}
+function answer(i){if(G.lock)return;G.lock=1;cancelAnimationFrame(raf);const q=G.q,ok=i==q.ok;
+  $('qbox').innerHTML=view(q,i);G.log.push({q,i,ok,left:Math.max(0,G.left)});const p=G.lv;G.lv=Math.min(10,Math.max(1,G.lv+(ok?1:-1)));G.path.push(G.lv);G.step++;
+  $('msg').textContent=ok?(G.lv>p?`¡Bien! Subes al nivel ${G.lv}`:'¡Bien! Sigues en lo más alto'):(i<0?'Se acabó el tiempo. ':'No era esa. ')+(G.lv<p?`Bajas al nivel ${G.lv}`:'Sigues en el nivel 1');ladder($('lad'),G.lv);
+  setTimeout(()=>G.step<10?next():end(),ok?1100:1700)}
+function end(){
+  const l=finalLevel(G.path),hit=G.log.filter(x=>x.ok).length;const hs=G.log.filter(x=>x.ok),P=score(G.path,hs.reduce((a,x)=>a+x.left,0)/(hs.length||1)),at=x=>(Math.min(150,Math.max(55,x))-55)/95*100;if(P>best())best(P);
+  $('rl').textContent=P;$('pt').style.left=at(P)+'%';$('mg').style.left=at(P-10)+'%';$('mg').style.width=at(P+10)-at(P-10)+'%';
+  $('tk').innerHTML=[70,85,100,115,130].map(x=>`<span style="left:${at(x)}%">${x}</span>`).join('');
+  $('mt').textContent=`${P>=115?'Zona alta':P>=85?'Zona media':'Zona baja'} del reto. Con su margen, entre ${Math.max(55,P-10)} y ${Math.min(150,P+10)}.`;
+  $('lt').textContent=`Nivel ${l} de 10, con ${hit} aciertos de 10.`;ladder($('lad2'),l);
+  const v=$('vs');v.hidden=!(rival&&rival.sc&&rival.seed==G.seed);if(!v.hidden)v.textContent=P>rival.sc?`Le ganaste: sacó ${rival.sc}. Devuélvele el reto.`:P==rival.sc?`Empate a ${P}.`:`Esta vez te gana: sacó ${rival.sc}.`;
+  const S=TYPES.map((n,t)=>{const a=G.log.filter(x=>x.q.t==t),k=a.filter(x=>x.ok);return{n,k:k.length,a:a.length,v:k.length/a.length+Math.max(0,...k.map(x=>x.q.L))/100}});
+  $('bars').innerHTML=S.map(s=>`<div><span>${s.n}</span><u><b style="width:${s.k/s.a*100}%"></b></u><span>${s.k} de ${s.a}</span></div>`).join('');
+  const o=[...S].sort((a,b)=>b.v-a.v),z=o[3];
+  const all=S.every(s=>s.k==s.a),none=!hit,f=o[0].n.toLowerCase();
+  $('rt').textContent=all?'Fuerte en todo':none?'Hoy no salió, pero ya sabes cómo va':`Tu punto fuerte: ${f}`;
+  $('sw').textContent=all?'No fallaste en nada.':none?'Abajo tienes el porqué de cada una.':`Lo que más te costó: ${z.n.toLowerCase()}. Con 10 preguntas es una pista, no una sentencia.`;
+  const base=(location.hostname.endsWith('github.io')?location.origin+location.pathname:HOME)+`#r-${G.seed}`;
+  const mode=num=>{$('m1').setAttribute('aria-pressed',!num);$('m2').setAttribute('aria-pressed',num);
+    const t=num?`Saqué ${P} en este reto estilo IQ. ¿Me ganas?`:all||none?'Hice este reto estilo IQ. ¿Te atreves?':`Hice este reto estilo IQ y mi punto fuerte: ${f}. ¿Cuál es el tuyo?`,tx=`${t} ${base}${num?'-'+P:''}`;
+    $('pv').textContent=`«${t}»`;$('wa').href='https://wa.me/?text='+encodeURIComponent(tx);$('cp').textContent='Copiar el enlace del reto';
+    $('cp').onclick=()=>navigator.clipboard.writeText(tx).then(()=>$('cp').textContent='Copiado',()=>$('cp').textContent='No se pudo copiar')};
+  $('m1').onclick=()=>mode(false);$('m2').onclick=()=>mode(true);mode(P>=100);
+  $('rev').innerHTML=G.log.map((x,i)=>`<details${x.ok?'':' open'}><summary>${i+1}. ${TYPES[x.q.t]}, nivel ${x.q.L}<span class="${x.ok?'sg':'sb'}">${x.ok?'Acertada':x.i<0?'Sin tiempo':'Fallada'}</span></summary><div class="in">${view(x.q,x.i)}<p class="why">${x.q.why}</p></div></details>`).join('');
+  show('end')}
+$('qbox').addEventListener('click',e=>{const b=e.target.closest('.op');if(b&&!b.disabled)answer(+b.dataset.i)});
+const rnd=()=>1+Math.floor(Math.random()*(SEEDS-1));
+$('go').onclick=()=>start(rival?rival.seed:rnd());
+$('again').onclick=()=>{rival=null;start(rnd())};
+addEventListener('hashchange',()=>{readHash();cancelAnimationFrame(raf);show('home')});
+$('poster').innerHTML=grid(question(1,0,5).m);readHash();if(best())$('best').textContent=`Tu mejor puntuación: ${best()}`;
+}
+</script>
+</body></html>
